@@ -1,0 +1,119 @@
+# Western (tropical) transit rules. Transit orb is 1° unless stated; natal aspects use the
+# orbs in compute.ASPECTS. Sources: Robert Hand, "Planets in Transit" (1976);
+# Liz Greene, "Saturn" (1976); Howard Sasportas, "The Twelve Houses" (1985).
+system: western
+version: "1.0.0"
+domains: [career, finance, relationships, health, growth, periods]
+rules:
+  - id: W-CAR-01
+    domain: career
+    direction: supportive
+    strength: 2
+    when: {type: transit_aspect, planet: Jupiter, to: [MC, Sun, ruler_of_10], aspects: [conjunction, sextile, trine], orb: 2.0}
+    text: "Jupiter to the MC/Sun/10th ruler favours advancement and recognition"
+    source: "Hand, Planets in Transit: Jupiter conjunct/trine/sextile MC and Sun"
+  - id: W-CAR-02
+    domain: career
+    direction: supportive
+    strength: 1
+    when: {type: transit_house, planet: Jupiter, houses: [10, 6]}
+    text: "Jupiter through the 10th/6th expands work opportunities"
+    source: "Sasportas, The Twelve Houses: Jupiter transiting 10th/6th"
+  - id: W-CAR-03
+    domain: career
+    direction: challenging
+    strength: 2
+    when: {type: transit_aspect, planet: Saturn, to: [MC, Sun, ruler_of_10], aspects: [conjunction, square, opposition], orb: 1.5}
+    text: "Saturn to the MC/Sun/10th ruler tests professional structures"
+    source: "Greene, Saturn; Hand: Saturn square/opposition MC"
+  - id: W-FIN-01
+    domain: finance
+    direction: supportive
+    strength: 2
+    when: {type: transit_house, planet: Jupiter, houses: [2, 8, 11]}
+    text: "Jupiter through the 2nd/8th/11th favours income and shared resources"
+    source: "Sasportas: Jupiter transiting 2nd, 8th, 11th"
+  - id: W-FIN-02
+    domain: finance
+    direction: supportive
+    strength: 1
+    when: {type: transit_aspect, planet: Jupiter, to: [ruler_of_2, Venus], aspects: [conjunction, sextile, trine], orb: 2.0}
+    text: "Jupiter to the 2nd ruler/Venus supports resources"
+    source: "Hand: Jupiter to Venus"
+  - id: W-FIN-03
+    domain: finance
+    direction: challenging
+    strength: 1
+    when: {type: transit_house, planet: Saturn, houses: [2, 8]}
+    text: "Saturn through the 2nd/8th calls for financial restraint"
+    source: "Sasportas: Saturn transiting 2nd/8th"
+  - id: W-REL-01
+    domain: relationships
+    direction: supportive
+    strength: 2
+    when: {type: transit_aspect, planet: Jupiter, to: [Venus, Moon, ruler_of_7, ASC], aspects: [conjunction, sextile, trine], orb: 2.0}
+    text: "Jupiter to Venus/Moon/7th ruler warms close relationships"
+    source: "Hand: Jupiter to Venus, Moon, Descendant"
+  - id: W-REL-02
+    domain: relationships
+    direction: supportive
+    strength: 1
+    when: {type: transit_house, planet: Jupiter, houses: [5, 7]}
+    text: "Jupiter through the 5th/7th favours partnership and affection"
+    source: "Sasportas: Jupiter transiting 5th/7th"
+  - id: W-REL-03
+    domain: relationships
+    direction: challenging
+    strength: 2
+    when: {type: transit_aspect, planet: Saturn, to: [Venus, Moon, ruler_of_7], aspects: [conjunction, square, opposition], orb: 1.5}
+    text: "Saturn to Venus/Moon/7th ruler brings distance or relationship tests"
+    source: "Greene, Saturn: Saturn to Venus/Moon"
+  - id: W-HEA-01
+    domain: health
+    direction: challenging
+    strength: 1
+    when: {type: transit_aspect, planet: Saturn, to: [Sun, ASC], aspects: [conjunction, square, opposition], orb: 1.5}
+    text: "Saturn to the Sun/ASC is a time to pace energy and rest"
+    source: "Hand: Saturn to Sun and Ascendant"
+  - id: W-HEA-02
+    domain: health
+    direction: supportive
+    strength: 1
+    when: {type: transit_aspect, planet: Jupiter, to: [Sun, ASC], aspects: [conjunction, sextile, trine], orb: 2.0}
+    text: "Jupiter to the Sun/ASC supports vitality"
+    source: "Hand: Jupiter to Sun and Ascendant"
+  - id: W-GRO-01
+    domain: growth
+    direction: supportive
+    strength: 2
+    when: {type: transit_house, planet: Jupiter, houses: [9, 12, 1]}
+    text: "Jupiter through the 9th/12th/1st broadens outlook and meaning"
+    source: "Sasportas: Jupiter transiting 9th/12th/1st"
+  - id: W-GRO-02
+    domain: growth
+    direction: challenging
+    strength: 2
+    when: {type: transit_aspect, planet: Saturn, to: [Moon, Saturn], aspects: [conjunction, square, opposition], orb: 1.5}
+    text: "Saturn to the Moon or its own place asks for maturity and restructuring"
+    source: "Greene, Saturn: Saturn return and Saturn-Moon"
+  - id: W-GRO-03
+    domain: growth
+    direction: mixed
+    strength: 2
+    when: {type: transit_aspect, planet: Uranus, to: [Sun, Moon, ASC, MC], aspects: [conjunction, square, opposition], orb: 1.0}
+    text: "Uranus to a personal point brings sudden change and liberation"
+    source: "Hand: Uranus transits"
+  - id: W-PER-01
+    domain: periods
+    direction: mixed
+    strength: 3
+    when: {type: transit_aspect, planet: Saturn, to: [Saturn], aspects: [conjunction, opposition], orb: 1.0}
+    text: "Saturn return/opposition marks a major life chapter"
+    source: "Greene, Saturn"
+  - id: W-PER-02
+    domain: periods
+    direction: mixed
+    strength: 1
+    when: {type: transit_aspect, planet: Jupiter, to: [Jupiter], aspects: [conjunction], orb: 1.0}
+    text: "Jupiter return opens a new 12-year growth cycle"
+    source: "Hand: Jupiter return"

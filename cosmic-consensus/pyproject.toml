@@ -1,0 +1,10 @@
+[project]
+name = "cosmic-consensus"
+version = "1.0.0"
+description = "Vedic, KP, Western and Numerology readings shown only where all systems agree"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

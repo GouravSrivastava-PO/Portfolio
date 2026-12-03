@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) to override defaults.
+region = "ap-south-1"
+
+# After the concurrency quota shows 1000 (check: terraform output concurrency_quota_request_status,
+# or Service Quotas console), set this to 2 and apply again. 0 is the kill switch.
+reserved_concurrency = -1

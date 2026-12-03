@@ -1,0 +1,92 @@
+# KP interpretation rules. House groups follow the standard KP readers
+# (K.S. Krishnamurti, "KP Reader" vols. I-VI; vol. IV "Marriage, Married Life & Children",
+# vol. V "Transit/Gochara", vol. VI "Horary"). Promise = the cusp sub-lord signifies
+# at least one favourable house; timing = bhukti lord signifying the group.
+system: kp
+version: "1.0.0"
+domains: [career, finance, relationships, health, growth, periods]
+rules:
+  - id: KP-CAR-01
+    domain: career
+    direction: supportive
+    strength: 2
+    when: {type: dasha_signifies, cusp: 10, houses: [2, 6, 10, 11], against: [5, 8, 12], mode: favourable}
+    text: "2-6-10-11 activated: employment, promotion and recognition"
+    source: "KP Reader vol. IV/VI, profession (2-6-10-11)"
+  - id: KP-CAR-02
+    domain: career
+    direction: challenging
+    strength: 2
+    when: {type: dasha_signifies, cusp: 10, houses: [2, 6, 10, 11], against: [5, 8, 12], mode: adverse}
+    text: "5-8-12 activated: breaks, changes or obstacles in work"
+    source: "KP Reader vol. VI, loss of job (5-8-12, 12th from 6th/10th)"
+  - id: KP-FIN-01
+    domain: finance
+    direction: supportive
+    strength: 2
+    when: {type: dasha_signifies, cusp: 2, houses: [2, 6, 11], against: [5, 8, 12], mode: favourable}
+    text: "2-6-11 activated: income and gains"
+    source: "KP Reader vol. VI, finance (2-6-11)"
+  - id: KP-FIN-02
+    domain: finance
+    direction: challenging
+    strength: 1
+    when: {type: dasha_signifies, cusp: 2, houses: [2, 6, 11], against: [5, 8, 12], mode: adverse}
+    text: "5-8-12 activated: expenditure and losses"
+    source: "KP Reader vol. VI, expenses (12)"
+  - id: KP-REL-01
+    domain: relationships
+    direction: supportive
+    strength: 2
+    when: {type: dasha_signifies, cusp: 7, houses: [2, 5, 7, 11], against: [1, 6, 10], mode: favourable}
+    text: "2-5-7-11 activated: union and harmony"
+    source: "KP Reader vol. IV, marriage (2-7-11)"
+  - id: KP-REL-02
+    domain: relationships
+    direction: challenging
+    strength: 1
+    when: {type: dasha_signifies, cusp: 7, houses: [2, 5, 7, 11], against: [1, 6, 10], mode: adverse}
+    text: "1-6-10 activated: separation or friction"
+    source: "KP Reader vol. IV, 1-6-10 as 12th to 2-7-11"
+  - id: KP-HEA-01
+    domain: health
+    direction: supportive
+    strength: 1
+    when: {type: dasha_signifies, cusp: 1, houses: [1, 5, 11], against: [6, 8, 12], mode: favourable}
+    text: "1-5-11 activated: recovery and vitality"
+    source: "KP Reader vol. VI, health (1-5-11)"
+  - id: KP-HEA-02
+    domain: health
+    direction: challenging
+    strength: 1
+    when: {type: dasha_signifies, cusp: 1, houses: [1, 5, 11], against: [6, 8, 12], mode: adverse}
+    text: "6-8-12 activated: general wellbeing needs attention"
+    source: "KP Reader vol. VI, disease (6-8-12)"
+  - id: KP-GRO-01
+    domain: growth
+    direction: supportive
+    strength: 1
+    when: {type: dasha_signifies, cusp: 9, houses: [5, 9, 11], against: [8, 12], mode: favourable}
+    text: "5-9-11 activated: learning, outlook and fulfilment"
+    source: "KP Reader vol. VI, higher education (4-9-11)"
+  - id: KP-GRO-02
+    domain: growth
+    direction: challenging
+    strength: 1
+    when: {type: dasha_signifies, cusp: 9, houses: [5, 9, 11], against: [8, 12], mode: adverse}
+    text: "8-12 activated: inner pressure and isolation"
+    source: "KP Reader vol. VI"
+  - id: KP-PER-01
+    domain: periods
+    direction: mixed
+    strength: 3
+    when: {type: dasha_change, level: dasha, pad_days: 90}
+    text: "a Dasha change marks a major turning point"
+    source: "KP Reader vol. I, Vimshottari"
+  - id: KP-PER-02
+    domain: periods
+    direction: mixed
+    strength: 1
+    when: {type: dasha_change, level: bhukti, pad_days: 30}
+    text: "a Bhukti change shifts which houses are active"
+    source: "KP Reader vol. I"

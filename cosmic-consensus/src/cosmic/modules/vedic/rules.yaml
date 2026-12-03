@@ -1,0 +1,120 @@
+# Vedic (Parashari) interpretation rules. Each rule maps a chart condition to one shared domain.
+# Houses are whole-sign from the Lagna unless a rule says "from: moon".
+# Sources: BPHS = Brihat Parashara Hora Shastra (R. Santhanam tr.), chapters as cited;
+# Phaladeepika (Mantreswara); B.V. Raman, "How to Judge a Horoscope".
+system: vedic
+version: "1.0.0"
+domains: [career, finance, relationships, health, growth, periods]
+rules:
+  - id: V-CAR-01
+    domain: career
+    direction: supportive
+    strength: 2
+    when: {type: dasha_house_link, level: antardasha, houses: [10, 11], nature: any}
+    text: "period lord linked to the 10th/11th favours professional progress"
+    source: "BPHS ch. 46-47 (dasha results of house lords); Raman, How to Judge a Horoscope vol. 2, 10th house"
+  - id: V-CAR-02
+    domain: career
+    direction: challenging
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [8, 12], nature: malefic}
+    text: "malefic period lord linked to the 8th/12th brings work obstacles"
+    source: "BPHS ch. 46-47; Phaladeepika ch. 20 (dusthana lords)"
+  - id: V-CAR-03
+    domain: career
+    direction: supportive
+    strength: 2
+    when: {type: transit_from, planet: Jupiter, from: moon, houses: [2, 5, 7, 9, 11]}
+    text: "Jupiter's favourable transit from the Moon supports work prospects"
+    source: "Phaladeepika ch. 26 (gochara); classical Jupiter gochara 2-5-7-9-11"
+  - id: V-FIN-01
+    domain: finance
+    direction: supportive
+    strength: 2
+    when: {type: dasha_house_link, level: antardasha, houses: [2, 11], nature: any}
+    text: "period lord linked to the 2nd/11th (wealth and gains) supports finances"
+    source: "BPHS ch. 46-47; Raman vol. 1, 2nd and 11th houses"
+  - id: V-FIN-02
+    domain: finance
+    direction: supportive
+    strength: 1
+    when: {type: transit_from, planet: Jupiter, from: moon, houses: [2, 11]}
+    text: "Jupiter transiting the 2nd/11th from the Moon favours gains"
+    source: "Phaladeepika ch. 26"
+  - id: V-FIN-03
+    domain: finance
+    direction: challenging
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [12, 8], nature: malefic}
+    text: "malefic period lord linked to the 8th/12th indicates expenses"
+    source: "BPHS ch. 46-47"
+  - id: V-REL-01
+    domain: relationships
+    direction: supportive
+    strength: 2
+    when: {type: dasha_house_link, level: antardasha, houses: [7, 5], nature: benefic}
+    text: "benefic period lord linked to the 7th/5th favours partnership and affection"
+    source: "BPHS ch. 46-47; Raman vol. 2, 7th house"
+  - id: V-REL-02
+    domain: relationships
+    direction: supportive
+    strength: 2
+    when: {type: transit_from, planet: Jupiter, from: moon, houses: [5, 7, 9]}
+    text: "Jupiter's transit of the 5th/7th/9th from the Moon favours relationships"
+    source: "Phaladeepika ch. 26"
+  - id: V-REL-03
+    domain: relationships
+    direction: challenging
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [6, 12], nature: malefic}
+    text: "malefic period lord linked to the 6th/12th strains relationships"
+    source: "BPHS ch. 46-47"
+  - id: V-HEA-01
+    domain: health
+    direction: challenging
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [6, 8], nature: malefic}
+    text: "malefic period lord linked to the 6th/8th asks for extra care with general wellbeing"
+    source: "BPHS ch. 46-47 (6th and 8th lords)"
+  - id: V-HEA-02
+    domain: health
+    direction: supportive
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [1], nature: benefic}
+    text: "benefic period lord linked to the Lagna supports vitality"
+    source: "BPHS ch. 46-47 (Lagna lord)"
+  - id: V-GRO-01
+    domain: growth
+    direction: challenging
+    strength: 2
+    when: {type: sade_sati}
+    text: "Sade Sati is a period of pressure, discipline and restructuring"
+    source: "Phaladeepika ch. 26 (Saturn gochara 12-1-2 from the Moon)"
+  - id: V-GRO-02
+    domain: growth
+    direction: supportive
+    strength: 2
+    when: {type: dasha_yoga}
+    text: "a natal yoga activated by the period lord supports its themes"
+    source: "BPHS ch. 36-41 (yogas); results accrue in the dasha of yoga planets"
+  - id: V-GRO-03
+    domain: growth
+    direction: supportive
+    strength: 1
+    when: {type: dasha_house_link, level: antardasha, houses: [9, 5], nature: benefic}
+    text: "benefic period lord linked to the 9th/5th favours learning and outlook"
+    source: "BPHS ch. 46-47"
+  - id: V-PER-01
+    domain: periods
+    direction: mixed
+    strength: 3
+    when: {type: dasha_change, level: mahadasha, pad_days: 90}
+    text: "a Mahadasha change marks a major turning point"
+    source: "BPHS ch. 46 (dasha sandhi)"
+  - id: V-PER-02
+    domain: periods
+    direction: mixed
+    strength: 1
+    when: {type: dasha_change, level: antardasha, pad_days: 30}
+    text: "an Antardasha change shifts the emphasis of the period"
+    source: "BPHS ch. 47"

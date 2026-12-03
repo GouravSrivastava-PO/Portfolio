@@ -1,0 +1,64 @@
+# Numerology Personal Year themes (Pythagorean). Calendar-year windows (1 Jan - 31 Dec).
+# Numerology does not address health, so health is not a declared domain: it is excluded from
+# consensus, not counted against it. Sources: Hans Decoz, "Numerology: Key to Your Inner Self"
+# (1994); Matthew Oliver Goodwin, "Numerology: The Complete Guide" vol. 1 (1981).
+system: numerology
+version: "1.0.0"
+domains: [career, finance, relationships, growth, periods]
+rules:
+  - id: N-CAR-01
+    domain: career
+    direction: supportive
+    strength: 2
+    when: {type: personal_year, values: [1, 8]}
+    text: "Personal Year 1/8: initiative, ambition and achievement"
+    source: "Decoz ch. 7, Personal Years 1 and 8"
+  - id: N-CAR-02
+    domain: career
+    direction: mixed
+    strength: 1
+    when: {type: personal_year, values: [4]}
+    text: "Personal Year 4: steady effort, building foundations"
+    source: "Decoz ch. 7, Personal Year 4"
+  - id: N-FIN-01
+    domain: finance
+    direction: supportive
+    strength: 2
+    when: {type: personal_year, values: [8]}
+    text: "Personal Year 8: material results and financial matters"
+    source: "Decoz ch. 7, Personal Year 8"
+  - id: N-FIN-02
+    domain: finance
+    direction: challenging
+    strength: 1
+    when: {type: personal_year, values: [7]}
+    text: "Personal Year 7: inward year, not for material expansion"
+    source: "Goodwin vol. 1, Personal Year 7"
+  - id: N-REL-01
+    domain: relationships
+    direction: supportive
+    strength: 2
+    when: {type: personal_year, values: [2, 6]}
+    text: "Personal Year 2/6: partnership, home and commitment"
+    source: "Decoz ch. 7, Personal Years 2 and 6"
+  - id: N-GRO-01
+    domain: growth
+    direction: supportive
+    strength: 2
+    when: {type: personal_year, values: [3, 7]}
+    text: "Personal Year 3/7: self-expression, study and reflection"
+    source: "Decoz ch. 7, Personal Years 3 and 7"
+  - id: N-GRO-02
+    domain: growth
+    direction: mixed
+    strength: 2
+    when: {type: personal_year, values: [5, 9]}
+    text: "Personal Year 5/9: change, release and completion"
+    source: "Decoz ch. 7, Personal Years 5 and 9"
+  - id: N-PER-01
+    domain: periods
+    direction: mixed
+    strength: 2
+    when: {type: personal_year, values: [1, 9]}
+    text: "Personal Year 1/9: the start or close of a nine-year cycle"
+    source: "Decoz ch. 7, nine-year cycle"

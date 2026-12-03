@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cosmic Consensus</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/predictions">Cosmic Consensus</a>
+  <button id="signout" class="link" hidden>Sign out</button>
+</header>
+<nav id="tabs" class="tabs" hidden>
+  <a href="#/profile" data-tab="profile">Birth Profile</a>
+  <a href="#/generate" data-tab="generate">Generate</a>
+  <a href="#/predictions" data-tab="predictions">Predictions</a>
+  <a href="#/history" data-tab="history">History</a>
+</nav>
+<main id="view" aria-live="polite"><p class="muted">Loading…</p></main>
+<footer class="foot">
+  <p>Readings apply traditional astrological and numerological rules. They are interpretations, not verified forecasts, and not medical, legal or financial advice.</p>
+  <p>Calculations use the Swiss Ephemeris (AGPL). City data: GeoNames, CC BY 4.0. <a href="/LICENSE.txt">Licence and source</a>.</p>
+</footer>
+</body>
+</html>
