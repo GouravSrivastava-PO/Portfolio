@@ -83,6 +83,16 @@ graph LR
 * Rollback plan tested in staging → **No** if untested or failing
 * On-call & escalation confirmed for launch week → **No** if any critical-path system has no named owner
 
+### Vendor decision: driving it to a deadline
+
+The architects had already chosen to **buy** an identity provider rather than build one. The open question was **which vendor**, and that decision blocked three of the four teams. My approach:
+
+* **Hard decision date ahead of the risk trigger:** set at T-14, before the RAID-log trigger (no signed contract by T-13 → escalate).
+* **Procurement and legal commit to that date**, with weekly checkpoints by email or sync call so slippage is visible early.
+* **Unblock teams meanwhile:** platform and backend teams build the Postgres permission model against a **mocked identity provider**, so the vendor delay doesn't stall engineering.
+* **Escalate with numbers, not just "it's late":** share the cost of the delay, ask stakeholders for a specific decision date, and flag the launch-date risk.
+* **The contract is a launch gate:** go/no-go requires a signed contract with a committed SLA and support model.
+
 ### Sample amber stakeholder update
 
 > **Headline:** On track for the MVP milestone, but the identity vendor contract is still unsigned at T-9 and is now the top risk.

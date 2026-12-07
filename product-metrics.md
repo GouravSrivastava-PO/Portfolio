@@ -30,7 +30,7 @@ Quantified outcomes by company and role. Each metric is anchored to the mechanis
 
 - **5 ERP integrations delivered** by defining end-to-end integration specs with clear data contracts, error handling requirements, and acceptance criteria for each integration point — enabling engineering to build without constant clarification loops
 
-- **Operational efficiency improved** by automating the manual resume-processing workflow through an AI-powered candidate screening pipeline that extracted, scored, and ranked candidates without recruiter intervention at the intake stage
+- **Operational efficiency improved ~20%** by automating the manual resume-processing workflow through an AI-powered candidate screening pipeline that extracted, scored, and ranked candidates without recruiter intervention at the intake stage
 
 - **Sprint completion scaled from near-zero to 80%+** in under one quarter by introducing structured sprint planning rituals, a backlog grooming cadence, and a Definition of Done that the team had a shared understanding of for the first time
 
