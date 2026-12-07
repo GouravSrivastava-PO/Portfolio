@@ -1,14 +1,23 @@
 # Gourav Srivastava
-### Product Manager · Data-Driven Products · ML, Mobile & Gaming · B2B SaaS & Fintech
+### Technical Product Owner · AI & GenAI Products · B2B SaaS & Fintech
+
+**At a glance**
+
+- 🤖 **Shipped an LLM product:** resume parser on the OpenAI GPT API. Parsing accuracy went from **89% → 96%** through test-set evaluation and an automated hallucination test suite. [Read the AI case study →](./case-studies/AI-Resume-Parser)
+- 📈 **Delivery outcomes:** velocity ↑15% · sprint predictability 80%+ · client feedback turnaround ↓80% · operational efficiency ↑20%
+- 🏦 **Enterprise fintech:** Technical PO at Basware, with finance customers in 100+ countries
+- 🧭 **Delivery under a fixed date:** [gaming platform auth plan](./Interview-Assignment) with critical path, RAID log, vendor decision and go/no-go gate
+
+📄 [Resume](./resume/Gourav_Srivastava_Resume_PO.docx) · 💼 [LinkedIn](https://www.linkedin.com/in/gouravs26) · CSPO · SAFe 6.0
 
 ---
 
 > I build products where business complexity meets engineering precision —  
 > turning ambiguous enterprise problems into structured, measurable, and shipped solutions.
 
-3.5 years in product management and 8+ years of total experience, across B2B SaaS, AI-powered automation, fintech platforms with customers in 100+ countries, and now B2C iGaming. CSPO certified · B.Tech, MBA.
+3.8 years in product and delivery roles (nearly 2 as Product Owner / Technical Product Owner) and 8+ years of total experience, across B2B SaaS, LLM-powered products, and fintech platforms with customers in 100+ countries. CSPO certified · B.Tech, MBA.
 
-**Currently:** Technical Project Manager at Techindustan, running the discovery phase of a B2C casino (iGaming) platform for the client Stake, working with the client and engineering on requirements, scope and delivery planning.
+**Currently:** Technical Project Manager at Techindustan, in the AI-native delivery team, delivering with Claude and GitHub Copilot. Before that, I led discovery for a B2C iGaming platform for an international client.
 
 I operate at the layer where product strategy meets execution: defining *what* to build and *why*, aligning engineering and business stakeholders around shared outcomes, and holding the line on measurable impact over output.
 
@@ -23,8 +32,8 @@ I operate at the layer where product strategy meets execution: defining *what* t
 | **Execution Rigour** | End-to-end backlog ownership — epics, user stories, acceptance criteria, sprint planning, DoR/DoD, and release governance |
 | **Metrics & Outcomes** | Defining success *before* building; separating input metrics from output metrics; designing for measurability from day one |
 | **Stakeholder Alignment** | Navigating multi-stakeholder environments across finance, engineering, operations, and C-suite without losing delivery momentum |
-| **Data & Experimentation** | SQL analysis of large-scale and real-time data to find anomalies, trends and data-quality issues; planning and measuring A/B tests against defined success metrics |
-| **AI & ML Products** | ML and prediction-model products, including recommendation and personalisation; designing prompts and AI workflows |
+| **Data & Validation** | Validating product numbers with SQL to find data-quality issues (incorrect numbers, mismatches) and get them fixed; defining success metrics before build |
+| **GenAI & LLM Products** | Prompt and AI-workflow design on the OpenAI GPT API; evaluating AI output against test sets; human-in-the-loop, bias and personal-data safeguards |
 | **Platform Thinking** | Designing for scale — API-first integrations, automation pipelines, configurability over one-off customisation |
 
 ---
@@ -33,9 +42,9 @@ I operate at the layer where product strategy meets execution: defining *what* t
 
 | Company | Product | Role | Outcome |
 |---|---|---|---|
-| **Techindustan** (current) | B2C Casino Platform (iGaming) | Technical Project Manager | Leading discovery: requirements, scope & delivery planning with client and engineering |
+| **Techindustan** (current) | AI-native delivery team · earlier: B2C iGaming platform | Technical Project Manager | Delivering with Claude & GitHub Copilot · Led iGaming discovery: requirements, scope & delivery planning |
 | **Basware** | Financial Reporting & Consolidation Platform | Technical Product Owner | Velocity ↑15% · Sprint completion >80% sustained · Data-quality issues found via SQL & fixed · Self-service tooling adopted by 3 teams |
-| **Connoisseur Infotech** | AI Resume Parser + ERP Integrations | Product Owner | 5 ERP & communication integrations shipped · Sprint completion 0 → 80%+ · Post-launch defects reduced |
+| **Connoisseur Infotech** | AI Resume Parser + ERP Integrations | Product Owner | LLM product (OpenAI GPT) shipped · 5 integrations · Operational efficiency ↑20% · Sprint completion 0 → 80%+ |
 | **Comprinno Technology** | Incident & Project Automation | Associate Project Manager | Client feedback turnaround ↓80% · Manual incident steps eliminated · Exceptional Execution award 2023 |
 
 ---
@@ -108,7 +117,7 @@ Every minute between detection and acknowledgement widens the blast radius. The 
 ---
 
 ### 03 · AI Resume Parser
-`AI / NLP` · `Recruiting Technology` · `0→1 Product` · `ERP Integration`
+`GenAI / LLM (OpenAI GPT)` · `AI Evaluation` · `Responsible AI` · `0→1 Product` · `ERP Integration`
 
 *Connoisseur Infotech · Product Owner · Jul 2024 – Nov 2024*
 
@@ -125,7 +134,10 @@ The bottleneck was not evaluator judgment — recruiters were good at their job.
 - Ran structured discovery interviews with recruiters and hiring managers to validate the hypothesis: screening time, not evaluation quality, was the primary constraint
 - Defined the product scope: resume parsing (PDF and DOCX), structured candidate data extraction, AI-generated candidate summaries, and job-to-candidate scoring — deliberately excluding interview scheduling and offer management to keep focus on the highest-value layer
 - Set hard accuracy and performance thresholds in acceptance criteria (parsing accuracy >95%, processing time <10 seconds per resume) rather than leaving quality as a post-launch conversation
-- Designed the prompts and AI workflows behind extraction and candidate summaries
+- Designed the prompts and AI workflows on the OpenAI GPT API behind extraction and candidate summaries
+- Evaluated AI output against a test set of sample resumes. Early accuracy (89%) was low because the test data was too thin, so I expanded the test set and built an automated test suite, run with a single command, that also catches hallucinated skills and details
+- Weighed cost per resume, response time and GPT model choice, and chose an LLM over a rules-based parsing library to handle widely varying resume layouts
+- Kept recruiters in the loop for every shortlisting decision, checked scoring for bias (names, career gaps, colleges), and set rules for handling personal data in resumes
 - Delivered 5 ERP and communication integrations, including real-time event and notification flows, connecting the parser to downstream recruitment and onboarding workflows
 - Owned the full backlog across five epics from discovery through launch
 
@@ -135,17 +147,18 @@ The bottleneck was not evaluator judgment — recruiters were good at their job.
 |---|---|
 | Resume screening time | ↓ 50% |
 | Candidate processing speed | ↑ 40% |
-| Parsing accuracy | > 95% |
+| Parsing accuracy | > 95% → **achieved 96%** (from 89%) |
 | Candidate match accuracy | > 85% |
 | Hiring cycle time | ↓ 20% |
 
 **Outcomes**
 
-- Operational efficiency improved across recruiter workflows
+- **Parsing accuracy raised from 89% to 96%**, beating the >95% target
+- Operational efficiency improved ~20% through the ERP and communication integrations
 - Post-launch defects reduced by writing negative scenarios and edge cases into acceptance criteria
 - Sprint completion scaled from near-zero to 80%+ within one quarter through structured agile delivery
 
-📁 [View Case Study →](./case-studies/AI-Resume-Parser)
+📁 [View Case Study →](./case-studies/AI-Resume-Parser) · [AI approach & responsible AI →](./case-studies/AI-Resume-Parser#ai-approach--responsible-ai)
 
 ---
 
@@ -189,6 +202,7 @@ A multi-tenant online gaming platform needed authentication and authorization de
 
 - Planned a 16-week phased delivery (T-16 → T-0) around an MVP slice: one brand, one market, web, where a real player can log in and place one real-money bet, before expanding to all brands and partners
 - Mapped the critical path across four teams, compliance and the vendor, and named the vendor decision as the dependency blocking three teams
+- Drove the identity-vendor decision to a deadline: a hard decision date ahead of the risk trigger, procurement and legal committed to it, and teams unblocked meanwhile on a mocked identity provider
 - Built a RAID log where every risk has a concrete trigger (e.g. "no signed contract by T-13"), not "monitor closely"
 - Wrote a go/no-go checklist with a hard "No" condition per item (e.g. a self-excluded test player can place a bet), plus an amber stakeholder update and calls on six judgement scenarios
 
@@ -213,7 +227,7 @@ Portfolio/
 └── product-metrics.md        # Quantified outcomes by company and role
 ```
 
-📄 [Download resume](./resume/Gourav_Srivastava_Resume_ProductManager.docx)
+📄 [Download resume](./resume/Gourav_Srivastava_Resume_PO.docx)
 
 ---
 

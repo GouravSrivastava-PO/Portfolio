@@ -6,9 +6,9 @@
 
 ## Overview
 
-Led product delivery for an AI-powered Resume Parser platform designed to automate candidate screening and reduce manual recruitment effort.
+Led product delivery for an LLM-powered Resume Parser platform built on the OpenAI GPT API, designed to automate candidate screening and reduce manual recruitment effort.
 
-The platform leveraged Natural Language Processing (NLP) and AI models to extract candidate information from resumes and map it to job requirements.
+The platform used GPT models, through prompts and AI workflows I designed, to extract candidate information from resumes and map it to job requirements.
 
 ---
 
@@ -50,6 +50,7 @@ Product Owner
 * Acceptance criteria creation.
 * Release planning.
 * Designing the prompts and AI workflows behind parsing and summaries.
+* Evaluating AI output quality (test set, automated test suite, hallucination checks) and setting responsible-AI safeguards.
 
 ---
 
@@ -88,6 +89,45 @@ Extracted:
 
 ---
 
+## AI Approach & Responsible AI
+
+### 1. Model & prompts
+
+* **Model:** OpenAI GPT, called through the API.
+* **Prompt & workflow design (my part):** prompts for structured extraction (name, contact, skills, experience, education, certifications), candidate summaries, and job-to-candidate matching.
+
+### 2. Defining "good" before building
+
+The targets went into acceptance criteria, so quality was a release condition and not something to discuss after launch.
+
+| What we measured | Target | Result |
+|---|---|---|
+| Parsing accuracy (fields extracted correctly) | > 95% | **96%** (from 89% at first test) |
+| Candidate match accuracy | > 85% | |
+| Processing time per resume | < 10 seconds | |
+
+### 3. The evaluation story: 89% → 96%
+
+* **What we found:** the first accuracy result was **89%**, below target. The main cause was the **test data**: the set of sample resumes was too small to show where extraction was going wrong.
+* **What we changed:**
+  * **Expanded the test set** so failures became visible and could be fixed.
+  * **Built an automated test suite that runs with a single command,** so every prompt or model change could be re-tested in full instead of spot-checked.
+  * **Added hallucination tests:** checks that the model doesn't invent skills or details that aren't in the resume.
+* **Result:** parsing accuracy rose to **96%**, beating the >95% target.
+
+### 4. Trade-offs
+
+* **Why an LLM, not a standard parsing library:** resume layouts vary too widely for fixed parsing rules, and an LLM handles that variation better.
+* **Cost vs. quality vs. speed:** weighed cost per resume, response time (<10 s target) and a cheaper vs. a more capable GPT model.
+
+### 5. Responsible AI
+
+* **Human-in-the-loop:** the tool supports recruiters and never makes the decision. It extracts, summarises and ranks, and a recruiter makes every shortlisting decision. Automatic rejection was explicitly out of scope.
+* **Bias & fairness:** resume screening is a high-risk use of AI, so scoring was checked for signals that should not affect a candidate's rank, such as names, career gaps and college.
+* **Personal data (PII):** resumes are full of personal data, so we set rules for handling it: who can access it, how long it is kept, and not sending data the model doesn't need.
+
+---
+
 ## Sample User Story
 
 **As a Recruiter**
@@ -115,5 +155,7 @@ So that I can quickly identify qualified candidates without manual review.
 ---
 
 ## Outcome
+
+**Parsing accuracy: 89% → 96%** (target >95%) · Operational efficiency ↑20% through 5 ERP & communication integrations.
 
 Delivered an AI-enabled recruitment solution that improved hiring efficiency, streamlined recruiter workflows, and enabled scalable candidate evaluation through automation and structured data extraction.
